@@ -73,6 +73,9 @@ Horário de expediente do órgão:
 
 }
 
+formatarFabricante()
+
+
 /* Oque faz?
 * Lê o Texto da Descrição Task. Procura cada campo, extrai valor e guarda em objeto.
 */ 
@@ -119,24 +122,46 @@ function extrairDadosTask() {
 }
 
 
+/* Oque faz?
+* Confere se todos os campos estão presentes. Se faltar algo, para tudo.
+*/ 
+function validarDados(dados) {
 
+    console.log("Validando dados...");
 
+    if (!dados) {
+        alert("Erro: Nenhum dado recebido.");
+        return false;
+    }
 
+    // Lista de campos obrigatórios
+    let camposObrigatorios = [
+        "hostname",
+        "serial",
+        "fabricante",
+        "problema",
+        "tecnico"
+    ];
 
+    // Verificar campo por campo
+    for (let campo of camposObrigatorios) {
 
+        if (!dados[campo] || dados[campo].trim() === "") {
 
+            alert("Campo obrigatório faltando: " + campo);
 
+            console.log("Campo faltando:", campo);
 
+            return false;
+        }
+    }
 
+    console.log("Dados válidos.");
 
+    return true;
 
+}
 
-
-formatarFabricante()
-
-
-
-validarDados()
 
 gerarMensagem()
 
