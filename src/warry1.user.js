@@ -272,6 +272,64 @@ function abrirOutlook(url) {
 
 }
 
+/* Oque faz?
+* É o Orquestrador. Executa tudo na ordem certa. Se qualquer passo falhar, para. Evita erro em cascata.
+*/ 
+function executarFluxo() {
+
+    console.log("=== INÍCIO DO FLUXO ===");
+
+    // PASSO 1 — extrair dados
+
+    let dados = extrairDadosTask();
+
+    if (!dados) {
+
+        console.log("Falha ao extrair dados.");
+        return;
+
+    }
+
+    // PASSO 2 — validar dados
+
+    let dadosValidos = validarDados(dados);
+
+    if (!dadosValidos) {
+
+        console.log("Dados inválidos.");
+        return;
+
+    }
+
+    // PASSO 3 — gerar mensagem
+
+    let emailData = gerarMensagem(dados);
+
+    if (!emailData) {
+
+        console.log("Erro ao gerar mensagem.");
+        return;
+
+    }
+
+    // PASSO 4 — criar URL
+
+    let url = criarURLdoOutlook(emailData);
+
+    if (!url) {
+
+        console.log("Erro ao criar URL.");
+        return;
+
+    }
+
+    // PASSO 5 — abrir Outlook
+
+    abrirOutlook(url);
+
+    console.log("=== FIM DO FLUXO ===");
+
+}
+
 criarBotaoUI()
 
-executarFluxo()
