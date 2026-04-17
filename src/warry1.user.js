@@ -253,7 +253,24 @@ function criarURLdoOutlook(emailData) {
 
 }
 
-abrirOutlook() 
+/* Oque faz?
+* Abre a nova aba com o e-mail. Sem ela a URL abre, mas não direciona pro Outlook, fica na aba do Teams. Com ela, força abrir no Outlook.
+*/ 
+function abrirOutlook(url) {
+
+    console.log("Abrindo Outlook...");
+
+    if (!url) {
+
+        alert("URL inválida.");
+
+        return;
+
+    }
+
+    window.open(url, "_blank");
+
+}
 
 criarBotaoUI()
 
