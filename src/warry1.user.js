@@ -331,5 +331,74 @@ function executarFluxo() {
 
 }
 
-criarBotaoUI()
+/* Oque faz?
+* É quem ativa automação, disparando o executarFluxo(). Também é responsável por criar o botão na interface do Teams, para o usuário clicar e iniciar o processo. Deve ser executada assim que a página carregar, e também observar mudanças no DOM para garantir que o botão esteja sempre presente quando necessário.
+*/ 
+function criarBotaoUI() {
+
+    console.log("Criando botão UI...");
+
+    // Evitar criar botão duplicado
+    if (document.getElementById("btn-automacao-email")) {
+
+        console.log("Botão já existe.");
+        return;
+
+    }
+
+    // PASSO 1 — criar botão
+
+    let botao = document.createElement("button");
+
+    botao.id = "btn-automacao-email";
+
+    botao.innerText = "Enviar E-mail Garantia";
+
+    // Estilo básico
+
+    botao.style.marginLeft = "10px";
+
+    botao.style.padding = "6px 10px";
+
+    botao.style.backgroundColor = "#0078D4";
+
+    botao.style.color = "white";
+
+    botao.style.border = "none";
+
+    botao.style.borderRadius = "4px";
+
+    botao.style.cursor = "pointer";
+
+    botao.style.fontSize = "12px";
+
+    // PASSO 2 — ação do clique
+
+    botao.addEventListener("click", function () {
+
+        executarFluxo();
+
+    });
+
+    // PASSO 3 — encontrar local da Task
+
+    let headerTask =
+        document.querySelector('[data-testid="task-header"]') ||
+        document.querySelector('[class*="header"]');
+
+    if (!headerTask) {
+
+        console.log("Header da task não encontrado.");
+
+        return;
+
+    }
+
+    // PASSO 4 — inserir botão
+
+    headerTask.appendChild(botao);
+
+    console.log("Botão criado com sucesso.");
+
+}
 
