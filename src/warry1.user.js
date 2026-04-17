@@ -216,7 +216,42 @@ function gerarMensagem(dados) {
 
 }
 
-criarURLOutlook()
+/* Oque faz?
+* Transforma "e-mail", "assunto" e "corpo" em "mailto:" e abre no Outlook
+*/ 
+function criarURLdoOutlook(emailData) {
+
+    console.log("Criando URL do Outlook...");
+
+    if (!emailData) {
+
+        alert("Dados de e-mail inválidos.");
+
+        return null;
+
+    }
+
+    // PASSO 1 — codificar conteúdo
+
+    let destinatario = encodeURIComponent(emailData.email);
+
+    let assunto = encodeURIComponent(emailData.assunto);
+
+    let corpo = encodeURIComponent(emailData.corpo);
+
+    // PASSO 2 — montar URL mailto
+
+    let url =
+        `mailto:${destinatario}` +
+        `?subject=${assunto}` +
+        `&body=${corpo}`;
+
+    console.log("URL criada:");
+    console.log(url);
+
+    return url;
+
+}
 
 abrirOutlook() 
 
