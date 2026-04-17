@@ -402,3 +402,34 @@ function criarBotaoUI() {
 
 }
 
+/* Oque faz?
+* Por ter "MutationObserver", Observa quando a Task aparece. Isso é imprescindível pro botão SEMPRE aparecer.
+*/ 
+function esperarTaskAbrir() {
+
+    console.log("Observando abertura de task...");
+
+    const observer = new MutationObserver(() => {
+
+        let taskAberta =
+        //Tem que verificar se id da task é confiável.
+            document.querySelector('[data-testid="task-header"]');
+
+        if (taskAberta) {
+
+            console.log("Task detectada.");
+
+            criarBotaoUI();
+
+        }
+
+    });
+
+    observer.observe(document.body, {
+
+        childList: true,
+        subtree: true
+
+    });
+
+}
