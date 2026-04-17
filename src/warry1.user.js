@@ -162,8 +162,59 @@ function validarDados(dados) {
 
 }
 
+/* Oque faz?
+* Une template dos fabricantes + dados extraídos
+*/ 
+function gerarMensagem(dados) {
 
-gerarMensagem()
+    console.log("Gerando mensagem...");
+
+    // PASSO 1 — carregar config
+    let fabricantes = fabricantesConfig();
+
+    // PASSO 2 — normalizar fabricante
+    let fabricanteNome = dados.fabricante
+        .toLowerCase()
+        .trim();
+
+    let fabricante = fabricantes[fabricanteNome];
+
+    if (!fabricante) {
+
+        alert("Fabricante não encontrado: " + dados.fabricante);
+
+        return null;
+    }
+
+    // PASSO 3 — copiar template
+    let mensagem = fabricante.template;
+
+    // PASSO 4 — substituir placeholders
+
+    mensagem = mensagem.replace("{{serial}}", dados.serial);
+
+    mensagem = mensagem.replace("{{hostname}}", dados.hostname);
+
+    mensagem = mensagem.replace("{{problema}}", dados.problema);
+
+    mensagem = mensagem.replace("{{tecnico}}", dados.tecnico);
+
+    console.log("Mensagem gerada:");
+    console.log(mensagem);
+
+    // PASSO 5 — retornar pacote completo
+
+    return {
+
+        email: fabricante.email,
+
+        assunto: fabricante.assunto,
+
+        corpo: mensagem
+
+    };
+
+}
 
 criarURLOutlook()
 
