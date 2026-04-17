@@ -7,6 +7,30 @@
  * Logs para debug : Utilização logs, console.log para cada tratativa. 
 */ 
 
+//Esqueleto da Automação : Base do Tampermonkey -> Ao abrir o Teams, Script Carrega e começa a observar Tasks. Quando Task é aberta,
+// ==UserScript==
+// @name         Automação Chamado Fabricante
+// @namespace    automacao.n1.fabricante
+// @version      1.0
+// @description  Cria email automático para fabricante via Planner
+// @match        https://teams.microsoft.com/*
+// @grant        none
+// ==/UserScript==
+
+(function () {
+
+    'use strict';
+
+    console.log("Script automação fabricante carregado.");
+
+    // INICIAR OBSERVAÇÃO
+    esperarTaskAbrir();
+
+})();
+
+
+
+
 /* Oque faz?
 *Guarda : E-mails dos fabricantes, assunto padrão, mensagem padrão(email) e campos dinâmicos (n/s, descrição do problema, técnico etc)
 */ 
